@@ -1,0 +1,560 @@
+<!-- python3 -m http.server 5173 !-->
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymBuddy</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308111f'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-size='34' font-weight='900' fill='%2322d3ee'%3EG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=cosmetic-layers-2" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">G</div>
+        <strong class="brand-label">GymBuddy</strong>
+        <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Collapse sidebar"
+          aria-expanded="true">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="home" type="button"><span class="nav-icon home-icon"></span><span
+            class="nav-label">Home</span></button>
+        <button class="nav-tab" data-view="workout" type="button"><span class="nav-icon plus-icon"></span><span
+            class="nav-label">Workout</span></button>
+        <button class="nav-tab" data-view="shop" type="button"><span class="nav-icon bag-icon"></span><span
+            class="nav-label">Shop</span></button>
+        <button class="nav-tab" data-view="wardrobe" type="button"><span class="nav-icon wardrobe-icon"></span><span
+            class="nav-label">Wardrobe</span></button>
+        <button class="nav-tab" data-view="leaderboard" type="button"><span class="nav-icon podium-icon"></span><span
+            class="nav-label">Leaderboard</span></button>
+        <button class="nav-tab" data-view="profile" type="button"><span class="nav-icon user-icon"></span><span
+            class="nav-label">Profile</span></button>
+      </nav>
+
+      <div class="profile-mini">
+        <div class="avatar-photo">A</div>
+        <div class="profile-mini-copy">
+          <strong id="miniName">Guest</strong>
+          <span id="miniGoal">Create profile</span>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="stat-strip" aria-label="Current stats">
+        <article class="stat-card token-card">
+          <div class="stat-orb coin">₵</div>
+          <div>
+            <span>Tokens <button class="info-button" id="tokenInfoButton" type="button"
+                aria-label="How to earn tokens">?</button></span>
+            <strong id="tokenCount">0</strong>
+          </div>
+          <div class="token-gain-pop" id="tokenGainPop" aria-live="polite"></div>
+        </article>
+        <article class="stat-card hot">
+          <div class="stat-orb fire">🔥</div>
+          <div>
+            <span>Streak</span>
+            <strong><b id="streakCount">0</b> <span id="streakUnit">days</span></strong>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-orb shield">◆</div>
+          <div>
+            <span>Level</span>
+            <strong>LVL <b id="levelCount">1</b></strong>
+          </div>
+        </article>
+      </section>
+
+      <section class="view active" id="homeView">
+        <div class="hero-grid">
+          <section class="hero-copy">
+            <p class="eyebrow">Workout log + progression</p>
+            <h1 id="pageTitle">Good day, athlete. Build the next rep.</h1>
+            <p class="hero-subtitle">
+              Track sets, earn XP, keep your streak alive, and watch your score climb.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" data-view-target="workout" type="button">Add Workout</button>
+              <button class="secondary-button" data-view-target="leaderboard" type="button">View Rankings</button>
+            </div>
+          </section>
+
+          <section class="companion-stage" aria-label="Companion">
+            <div class="sparkles" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="companion-scene" id="companionScene">
+              <div class="companion" id="companion">
+                <img class="companion-image" id="companionImage" src="assets/companion-male.png"
+                  alt="GymBuddy fitness buddy" />
+                <span class="cosmetic-aura" aria-hidden="true"></span>
+                <span class="cosmetic-platform" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="level-meter">
+              <div><i id="xpBar"></i></div>
+              <span id="xpLabel">XP: 0 / 100</span>
+            </div>
+          </section>
+
+          <section class="stage-actions" aria-label="Companion actions">
+            <article class="coach-note">
+              <span>Next reward</span>
+              <strong id="nextRewardLabel">Log a workout</strong>
+            </article>
+            <article class="coach-note">
+              <span>Coach status</span>
+              <strong id="coachStatusLabel">Ready</strong>
+            </article>
+          </section>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="glass-panel progress-panel">
+            <div class="panel-heading">
+              <div>
+                <p>Strength profile</p>
+                <h2>Current Bests</h2>
+              </div>
+              <button class="small-button" data-view-target="workout" type="button">Update</button>
+            </div>
+            <div class="progress-content">
+              <div class="training-snapshot" aria-label="Training snapshot">
+                <article class="snapshot-card">
+                  <span>Total volume <button class="info-button" id="volumeInfoButton" type="button">?</button></span>
+                  <strong id="totalVolumeLabel">0 kg</strong>
+                </article>
+                <article class="snapshot-card">
+                  <span>Top lift</span>
+                  <strong id="topLiftLabel">-</strong>
+                </article>
+                <article class="snapshot-card">
+                  <span>Last session</span>
+                  <strong id="lastWorkoutLabel">None</strong>
+                </article>
+              </div>
+              <div class="bars" id="strengthBars"></div>
+            </div>
+          </section>
+
+          <section class="glass-panel activity-panel">
+            <div class="panel-heading">
+              <div>
+                <p>Recent activity</p>
+                <h2>Workout Log</h2>
+              </div>
+              <button class="small-button" data-view-target="workout" type="button">Add Workout +</button>
+            </div>
+            <div class="activity-list" id="activityList"></div>
+          </section>
+        </div>
+
+        <button class="floating-add" data-view-target="workout" type="button">+</button>
+      </section>
+
+      <section class="view" id="workoutView">
+        <div class="content-grid">
+          <section class="glass-panel register-panel" id="registerPanel">
+            <div class="panel-heading stacked">
+              <p>Create your profile</p>
+              <h2>Start GymBuddy</h2>
+              <span class="panel-note">Set your real current bests carefully. GymBuddy uses them to scale XP, tokens,
+                and fair PR checks as you progress.</span>
+            </div>
+            <form id="profileForm" class="form-grid">
+              <label>
+                Email
+                <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+              </label>
+              <label>
+                Password
+                <span class="password-field">
+                  <input name="password" type="password" minlength="6" placeholder="6+ characters"
+                    autocomplete="new-password" required />
+                  <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false"
+                    data-password-toggle></button>
+                </span>
+              </label>
+              <label>
+                Name
+                <input id="nameInput" name="name" placeholder="Alex" required />
+              </label>
+              <label>
+                Main goal
+                <select id="goalInput" name="goal">
+                  <option value="Strength">Strength</option>
+                  <option value="Mass">Mass</option>
+                  <option value="Definition">Definition</option>
+                  <option value="Conditioning">Conditioning</option>
+                </select>
+              </label>
+              <label>
+                Companion
+                <select id="companionInput" name="companion">
+                  <option value="male">Male buddy</option>
+                  <option value="female">Female buddy</option>
+                </select>
+              </label>
+              <section class="focus-picker" id="focusPicker">
+                <div class="focus-heading">
+                  <span>Focus exercises</span>
+                  <strong>Choose 5 and enter honest current bests</strong>
+                </div>
+                <label class="focus-option">
+                  <input data-focus-exercise name="focusExercise" type="checkbox" value="bench" checked />
+                  <span>Bench Press</span>
+                  <input name="max-bench" type="number" min="0" value="60" aria-label="Bench Press best" />
+                </label>
+                <label class="focus-option">
+                  <input data-focus-exercise name="focusExercise" type="checkbox" value="squat" checked />
+                  <span>Squat</span>
+                  <input name="max-squat" type="number" min="0" value="80" aria-label="Squat best" />
+                </label>
+                <label class="focus-option">
+                  <input data-focus-exercise name="focusExercise" type="checkbox" value="deadlift" checked />
+                  <span>Deadlift</span>
+                  <input name="max-deadlift" type="number" min="0" value="100" aria-label="Deadlift best" />
+                </label>
+                <label class="focus-option">
+                  <input data-focus-exercise name="focusExercise" type="checkbox" value="pullups" checked />
+                  <span>Pull-ups</span>
+                  <input name="max-pullups" type="number" min="0" value="0" aria-label="Pull-ups best" />
+                </label>
+                <label class="focus-option">
+                  <input data-focus-exercise name="focusExercise" type="checkbox" value="row" checked />
+                  <span>Row</span>
+                  <input name="max-row" type="number" min="0" value="50" aria-label="Row best" />
+                </label>
+                <label class="focus-option">
+                  <input data-focus-exercise name="focusExercise" type="checkbox" value="overhead" />
+                  <span>Overhead Press</span>
+                  <input name="max-overhead" type="number" min="0" value="35" aria-label="Overhead Press best" />
+                </label>
+                <label class="focus-option">
+                  <input data-focus-exercise name="focusExercise" type="checkbox" value="latpulldown" />
+                  <span>Lat Pulldown</span>
+                  <input name="max-latpulldown" type="number" min="0" value="55" aria-label="Lat Pulldown best" />
+                </label>
+                <label class="focus-option">
+                  <input data-focus-exercise name="focusExercise" type="checkbox" value="legpress" />
+                  <span>Leg Press</span>
+                  <input name="max-legpress" type="number" min="0" value="120" aria-label="Leg Press best" />
+                </label>
+                <label class="focus-option">
+                  <input data-focus-exercise name="focusExercise" type="checkbox" value="hipthrust" />
+                  <span>Hip Thrust</span>
+                  <input name="max-hipthrust" type="number" min="0" value="90" aria-label="Hip Thrust best" />
+                </label>
+                <label class="focus-option">
+                  <input data-focus-exercise name="focusExercise" type="checkbox" value="bulgarian" />
+                  <span>Bulgarian Split Squat</span>
+                  <input name="max-bulgarian" type="number" min="0" value="24"
+                    aria-label="Bulgarian Split Squat best" />
+                </label>
+                <label class="focus-option">
+                  <input data-focus-exercise name="focusExercise" type="checkbox" value="rdl" />
+                  <span>Romanian Deadlift</span>
+                  <input name="max-rdl" type="number" min="0" value="70" aria-label="Romanian Deadlift best" />
+                </label>
+              </section>
+              <button class="primary-button" type="submit">Create Account + Profile</button>
+            </form>
+            <button class="guest-button" id="guestButton" type="button">View as Guest</button>
+            <div class="auth-divider"><span>Already have an account?</span></div>
+            <form id="loginForm" class="form-grid compact-auth-form">
+              <label>
+                Email
+                <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+              </label>
+              <label>
+                Password
+                <span class="password-field">
+                  <input name="password" type="password" autocomplete="current-password" required />
+                  <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false"
+                    data-password-toggle></button>
+                </span>
+              </label>
+              <button class="secondary-button" type="submit">Log In</button>
+              <button class="ghost-button" id="resetPasswordButton" type="button">Reset password</button>
+            </form>
+          </section>
+
+          <section class="glass-panel">
+            <div class="panel-heading workout-heading">
+              <div>
+                <p>Log training</p>
+                <h2>Add Workout</h2>
+              </div>
+              <button class="small-button repeat-button" id="repeatLastButton" type="button">Repeat Last</button>
+            </div>
+            <form id="workoutForm" class="form-grid">
+              <label>
+                Exercise
+                <select id="exerciseInput" name="exercise">
+                  <option value="bench">Bench Press</option>
+                  <option value="squat">Squat</option>
+                  <option value="deadlift">Deadlift</option>
+                  <option value="pullups">Pull-ups</option>
+                  <option value="row">Row</option>
+                  <option value="cardio">Cardio</option>
+                </select>
+              </label>
+              <label>
+                Sets
+                <input id="setsInput" name="sets" type="number" min="1" value="3" inputmode="numeric" />
+              </label>
+              <label>
+                Reps
+                <input id="repsInput" name="reps" type="number" min="1" value="10" inputmode="numeric" />
+              </label>
+              <label>
+                <span id="kgLabelText">Kg</span>
+                <input id="kgInput" name="kg" type="number" min="0" value="80" inputmode="decimal" />
+              </label>
+              <label class="cardio-field">
+                Minutes
+                <input id="durationInput" name="duration" type="number" min="1" value="25" inputmode="numeric" />
+              </label>
+              <label class="cardio-field">
+                Intensity
+                <select id="intensityInput" name="intensity">
+                  <option value="easy">Easy</option>
+                  <option value="steady" selected>Steady</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </label>
+              <section class="pullup-options" id="pullupOptions">
+                <span>Pull-up load</span>
+                <label>
+                  <input name="pullupMode" type="radio" value="bodyweight" checked />
+                  Bodyweight
+                </label>
+                <label>
+                  <input name="pullupMode" type="radio" value="weighted" />
+                  Weighted
+                </label>
+              </section>
+              <section class="impact-preview" aria-live="polite">
+                <div>
+                  <span>Estimated score</span>
+                  <strong id="previewScoreLabel">+0</strong>
+                </div>
+                <div>
+                  <span>XP reward</span>
+                  <strong id="previewXpLabel">+0 XP</strong>
+                </div>
+                <div>
+                  <span>Tokens</span>
+                  <strong id="previewTokensLabel">+0</strong>
+                </div>
+                <p id="previewCoachLabel">Enter your set details to preview progress.</p>
+              </section>
+              <button class="primary-button" type="submit">Finish Workout</button>
+            </form>
+          </section>
+
+          <section class="glass-panel score-card">
+            <div class="panel-heading stacked">
+              <p>Ranking formula</p>
+              <h2>Progress Score</h2>
+            </div>
+            <div class="score-number" id="scoreNumber">0</div>
+            <p>Score grows from PRs, total volume, XP, and consistency streaks.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="shopView">
+        <div class="glass-panel">
+          <div class="panel-heading stacked">
+            <p>Companion gear</p>
+            <h2>Shop</h2>
+          </div>
+          <div class="shop-grid" id="shopGrid"></div>
+        </div>
+      </section>
+
+      <section class="view" id="wardrobeView">
+        <div class="wardrobe-grid">
+          <section class="glass-panel wardrobe-preview">
+            <div class="panel-heading stacked">
+              <p>Current look</p>
+              <h2>Wardrobe</h2>
+            </div>
+            <div class="wardrobe-hero" id="wardrobeHero">
+              <img id="wardrobeImage" src="assets/companion-male-basic.png" alt="Current companion look" />
+              <span class="cosmetic-aura" aria-hidden="true"></span>
+              <span class="cosmetic-platform" aria-hidden="true"></span>
+            </div>
+            <button class="secondary-button" data-view-target="shop" type="button">Open Shop</button>
+          </section>
+
+          <section class="glass-panel">
+            <div class="panel-heading">
+              <div>
+                <p>Owned cosmetics</p>
+                <h2>Your Items</h2>
+              </div>
+              <button class="small-button" data-view-target="shop" type="button">Buy more</button>
+            </div>
+            <div class="wardrobe-list" id="wardrobeList"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="leaderboardView">
+        <div class="glass-panel">
+          <div class="panel-heading stacked">
+            <p>Community</p>
+            <h2>Leaderboard</h2>
+          </div>
+          <div class="leaderboard-tabs" id="leaderboardTabs" aria-label="Leaderboard category">
+            <button class="active" data-leaderboard-goal="Overall" type="button">Overall</button>
+            <button data-leaderboard-goal="Strength" type="button">Strength</button>
+            <button data-leaderboard-goal="Mass" type="button">Mass</button>
+            <button data-leaderboard-goal="Definition" type="button">Definition</button>
+            <button data-leaderboard-goal="Conditioning" type="button">Conditioning</button>
+          </div>
+          <div class="leaderboard" id="leaderboard"></div>
+        </div>
+      </section>
+
+      <section class="view" id="profileView">
+        <div class="profile-settings-grid">
+          <section class="glass-panel profile-account-card">
+            <div class="panel-heading stacked">
+              <p>Your account</p>
+              <h2>Profile</h2>
+            </div>
+            <div class="profile-account-preview">
+              <div class="profile-account-avatar" id="profileAccountAvatar">
+                <img id="profileSettingsImage" src="assets/companion-male-basic.png" alt="Current profile companion" />
+              </div>
+              <div>
+                <span>Signed in locally as</span>
+                <strong id="profileSettingsName">Guest</strong>
+                <p id="profileSettingsGoal">Create profile</p>
+              </div>
+            </div>
+            <div class="profile-account-stats">
+              <article>
+                <span>Workouts</span>
+                <strong id="profileSettingsWorkouts">0</strong>
+              </article>
+              <article>
+                <span>Level</span>
+                <strong id="profileSettingsLevel">1</strong>
+              </article>
+              <article>
+                <span>Tokens</span>
+                <strong id="profileSettingsTokens">0</strong>
+              </article>
+            </div>
+            <button class="danger-button" id="logoutButton" type="button">Log out / reset profile</button>
+          </section>
+
+          <section class="glass-panel">
+            <div class="panel-heading stacked">
+              <p>Edit details</p>
+              <h2>Update Profile</h2>
+            </div>
+            <form id="profileEditForm" class="form-grid">
+              <label>
+                Name
+                <input name="name" placeholder="Alex" required />
+              </label>
+              <label>
+                Main goal
+                <select name="goal">
+                  <option value="Strength">Strength</option>
+                  <option value="Mass">Mass</option>
+                  <option value="Definition">Definition</option>
+                  <option value="Conditioning">Conditioning</option>
+                </select>
+              </label>
+              <label>
+                Companion
+                <select name="companion">
+                  <option value="male">Male buddy</option>
+                  <option value="female">Female buddy</option>
+                </select>
+              </label>
+              <button class="primary-button" type="submit">Save Changes</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="profile-dialog" id="profileDialog">
+    <button class="dialog-close" id="profileDialogClose" type="button">×</button>
+    <div class="profile-preview">
+      <div class="profile-preview-art">
+        <img id="profilePreviewImage" src="assets/companion-male-basic.png" alt="Leaderboard profile companion" />
+        <span class="cosmetic-aura" aria-hidden="true"></span>
+        <span class="cosmetic-platform" aria-hidden="true"></span>
+      </div>
+      <div class="profile-preview-details">
+        <p id="profilePreviewRank">Rank #1</p>
+        <h2 id="profilePreviewName">Buddy</h2>
+        <span id="profilePreviewGoal">Strength</span>
+        <div class="profile-stat-grid">
+          <article>
+            <span>Score</span>
+            <strong id="profilePreviewScore">0</strong>
+          </article>
+          <article>
+            <span>Level</span>
+            <strong id="profilePreviewLevel">1</strong>
+          </article>
+          <article>
+            <span>Streak</span>
+            <strong id="profilePreviewStreak">0d</strong>
+          </article>
+        </div>
+        <div class="profile-preview-bars" id="profilePreviewBars"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="info-dialog" id="volumeInfoDialog">
+    <button class="dialog-close" id="volumeInfoClose" type="button">×</button>
+    <h2>Total volume</h2>
+    <p>
+      Volume is the amount of training work logged over time. For weighted exercises it is
+      calculated as sets × reps × kg.
+    </p>
+    <p>
+      Pull-ups use a volume score instead: sets × reps × load factor. Bodyweight pull-ups still
+      count, and weighted pull-ups add more.
+    </p>
+    <p>Score also includes PRs, XP, and streaks, so volume is only one part of progress.</p>
+  </dialog>
+
+  <dialog class="info-dialog" id="tokenInfoDialog">
+    <button class="dialog-close" id="tokenInfoClose" type="button">×</button>
+    <h2>Tokens</h2>
+    <p>
+      You earn tokens by logging workouts, then spend them in the shop on buddy
+      upgrades.
+    </p>
+    <p>
+      Daily login rewards are planned for later, but they are not active yet.
+    </p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=cosmetic-layers-1"></script>
+</body>
+
+</html>
